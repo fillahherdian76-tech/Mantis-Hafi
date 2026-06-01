@@ -1,8 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
-Route::get('/', fn() => view('login'));
+Route::get('/', [AuthController::class, 'index']);
+Route::post('/', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', fn() => view('register'));
 Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
 
